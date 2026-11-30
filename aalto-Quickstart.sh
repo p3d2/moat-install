@@ -88,8 +88,12 @@ cat > "$HOME/moat/providers.json" <<EOF
     "codex_disable_response_storage": false
 } ] }
 EOF
+# </dev/tty is required: `curl | bash` leaves stdin attached to the pipe, and
+# moat-install only prompts when stdin is a terminal (otherwise it raises
+# "missing API key ... or run interactively"). The key is typed with hidden
+# input and stored only in the container home, mode 600.
 "$BIN/moat-install" --provider-specification "$HOME/moat/providers.json" \
-                    --home-base "$HOME/moat/agents-home"
+                    --home-base "$HOME/moat/agents-home" </dev/tty
 
 cat <<'EOF'
 
