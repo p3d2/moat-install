@@ -61,6 +61,7 @@ envs:
             - /run/user/$UID/wayland-0
             - /run/dbus
             - /tmp/.X11-unix
+            - /dev:/dev
     vscodium:
         command: codium --wait $PWD
         home: $HOME/moat/agents-home
@@ -71,6 +72,7 @@ envs:
             - /run/user/$UID/wayland-0
             - /run/dbus
             - /tmp/.X11-unix
+            - /dev:/dev
 EOF
 
 curl -fsSL https://raw.githubusercontent.com/p3d2/moat-install/refs/heads/main/aalto-providers.json -o ~/moat/aalto-providers.json
