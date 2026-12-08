@@ -1,0 +1,15 @@
+{
+  "providers": [
+    {
+      "name": "llm-gateway",
+      "display_name": "Aalto LLM Gateway",
+      "base_url": "https://llm-gateway.k8s.aalto.fi/api/v1",
+      "api_key_env": "AALTO_LLM_GATEWAY_KEY",
+      "auth": "bearer",
+      "default_model": "zai-org/GLM-5.3-Flash",
+      "pi_api": "openai-completions",
+      "opencode_npm": "@ai-sdk/openai-compatible",
+      "codex_disable_response_storage": false
+    }
+  ]
+}
