@@ -52,7 +52,7 @@ EOF
 cat > "$HOME/.config/moat/moat-config.yaml" <<'EOF'
 envs:
     vscode:
-        command: code --wait $PWD
+        command: code --password-store=basic --wait $PWD
         home: $HOME/moat/agents-home
         mountcwd: true
         mounts:
@@ -63,7 +63,7 @@ envs:
             - /tmp/.X11-unix
             - /dev:/dev
     vscodium:
-        command: codium --wait $PWD
+        command: codium --password-store=basic --wait $PWD
         home: $HOME/moat/agents-home
         mountcwd: true
         mounts:
