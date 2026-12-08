@@ -22,11 +22,11 @@ mkdir -p "$BIN" "$HOME/.apptainer/tmp" "$HOME/.apptainer/cache" \
          "$HOME/moat/vscode-projects" "$HOME/moat/vscodium-projects"
 
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
-for tool in moat moat-install; do
+for tool in moat moat-harness-conf; do
     curl -fsSL "https://github.com/AaltoRSE/$tool/releases/latest/download/${tool}_Linux_${ARCH}.tar.gz" -o "$T/$tool"
     tar -xzf "$T/$tool" -C "$BIN" "$tool" 2>/dev/null || tar -xf "$T/$tool" -C "$BIN" "$tool"
 done
-chmod +x "$BIN/moat" "$BIN/moat-install"
+chmod +x "$BIN/moat" "$BIN/moat-harness-conf"
 
 # 3. Configure WSL2 environment variables
 grep -q APPTAINER_TMPDIR "$HOME/.bashrc" || cat >> "$HOME/.bashrc" <<'EOF'
