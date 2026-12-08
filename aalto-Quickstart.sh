@@ -74,7 +74,8 @@ envs:
 EOF
 
 source ~/.bashrc
-moat-harness-conf
+curl -fsSL https://raw.githubusercontent.com/p3d2/moat-install/refs/heads/main/aalto-providers.json -o ~/moat/aalto-providers.json
+moat-harness-conf --provider-specification ~/moat/aalto-providers.json --home-base ~/moat/agents-home
 
 echo ""
 echo "=== WSL2 host setup complete (moat $("$BIN/moat" version | head -1)) ==="
