@@ -73,10 +73,9 @@ envs:
             - /tmp/.X11-unix
 EOF
 
+source ~/.bashrc
+moat-harness-conf
+
 echo ""
 echo "=== WSL2 host setup complete (moat $("$BIN/moat" version | head -1)) ==="
-echo ""
-echo "Next, reload your shell and configure your Aalto LLM Gateway key:"
-echo "  source ~/.bashrc"
-echo "  moat-harness-conf"
 echo ""
