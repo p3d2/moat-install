@@ -73,10 +73,20 @@ envs:
             - /tmp/.X11-unix
 EOF
 
-source ~/.bashrc
 curl -fsSL https://raw.githubusercontent.com/p3d2/moat-install/refs/heads/main/aalto-providers.json -o ~/moat/aalto-providers.json
-moat-harness-conf --provider-specification ~/moat/aalto-providers.json --home-base ~/moat/agents-home
 
 echo ""
 echo "=== WSL2 host setup complete (moat $("$BIN/moat" version | head -1)) ==="
-echo ""
+cat <<'EOF'
+
+Next, connect to the Aalto VPN and run these commands to configure your API key:
+
+  source ~/.bashrc
+  moat-harness-conf --provider-specification ~/moat/aalto-providers.json --home-base ~/moat/agents-home
+
+Then start moat from your project folder:
+
+  cd ~/moat/vscode-projects
+  moat run -n vscode
+
+EOF
