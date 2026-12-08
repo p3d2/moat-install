@@ -4,7 +4,7 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/AaltoRSE/aalto-moat/main/scripts/aalto-Quickstart-wsl.sh | bash
 #
-# Safe to re-run: upgrades moat/moat-install and refreshes config in place.
+# Safe to re-run: upgrades moat/moat-harness-conf and refreshes config in place.
 # ------------------------------------------------------------------------
 set -euo pipefail
 
@@ -16,7 +16,7 @@ sudo add-apt-repository -y ppa:apptainer/ppa
 sudo apt-get update -qq
 sudo apt-get install -y -qq squashfuse fuse2fs uidmap apptainer
 
-# 2. Download moat and moat-install binaries
+# 2. Download moat and moat-harness-conf binaries
 mkdir -p "$BIN" "$HOME/.apptainer/tmp" "$HOME/.apptainer/cache" \
          "$HOME/.config/moat" "$HOME/moat/agents-home" \
          "$HOME/moat/vscode-projects" "$HOME/moat/vscodium-projects"
@@ -28,17 +28,23 @@ for tool in moat moat-harness-conf; do
 done
 chmod +x "$BIN/moat" "$BIN/moat-harness-conf"
 
-# 3. Configure WSL2 environment variables
-grep -q APPTAINER_TMPDIR "$HOME/.bashrc" || cat >> "$HOME/.bashrc" <<'EOF'
+# 3. Download the canonical provider spec
+curl -fsSL "https://raw.githubusercontent.com/AaltoRSE/aalto-moat/main/providers.json" \
+     -o "$HOME/moat/providers.json"
+
+# 4. Configure WSL2 + moat-harness-conf environment variables
+grep -q MOAT_HARNESS_CONF_HOME_BASE "$HOME/.bashrc" || cat >> "$HOME/.bashrc" <<'EOF'
 
 # moat — added by the Aalto WSL quickstart
 export PATH="$HOME/.local/bin:$PATH"
 export APPTAINER_TMPDIR="$HOME/.apptainer/tmp"   # WSL's /tmp is a small tmpfs
 export APPTAINER_CACHEDIR="$HOME/.apptainer/cache"
 export DONT_PROMPT_WSL_INSTALL=1
+export MOAT_HARNESS_CONF_PROVIDERS="$HOME/moat/providers.json"
+export MOAT_HARNESS_CONF_HOME_BASE="$HOME/moat/agents-home"
 EOF
 
-# 4. Write WSLg-compatible moat config (includes Wayland/X11 sockets)
+# 5. Write WSLg-compatible moat config (includes Wayland/X11 sockets)
 cat > "$HOME/.config/moat/moat-config.yaml" <<'EOF'
 envs:
     vscode:
@@ -68,5 +74,5 @@ echo "=== WSL2 host setup complete (moat $("$BIN/moat" version | head -1)) ==="
 echo ""
 echo "Next, reload your shell and configure your Aalto LLM Gateway key:"
 echo "  source ~/.bashrc"
-echo "  moat-install --home-base ~/moat/agents-home"
+echo "  moat-harness-conf"
 echo ""
